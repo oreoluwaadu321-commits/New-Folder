@@ -3,24 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Todo Dashboard</title>
+    <title>Premium Todo Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="dashboard-container">
-        <header>
-            <h1>My Todos</h1>
-        </header>
-        <main>
-            <div class="add-todo-section">
-                <input type="text" id="todo-input" placeholder="What needs to be done?">
-                <button id="add-btn">Add</button>
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>Taskify</h2>
             </div>
-            <div class="todos-section">
-                <ul id="todo-list">
-                    <!-- Todos will be appended here -->
-                </ul>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="filter-all">
+                    <span class="nav-icon">📊</span> All Tasks
+                </a>
+                <a href="#" class="nav-item" id="filter-active">
+                    <span class="nav-icon">⏳</span> Active
+                </a>
+                <a href="#" class="nav-item" id="filter-completed">
+                    <span class="nav-icon">✅</span> Completed
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Stay productive.</p>
             </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div>
+                    <h1 class="greeting">Good Morning, User</h1>
+                    <p class="date" id="current-date">Monday, 1 January</p>
+                </div>
+            </header>
+
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Total Tasks</h3>
+                        <p class="stat-number" id="stat-total">0</p>
+                    </div>
+                    <div class="stat-icon bg-purple">📋</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Completed</h3>
+                        <p class="stat-number" id="stat-completed">0</p>
+                    </div>
+                    <div class="stat-icon bg-green">🎉</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Pending</h3>
+                        <p class="stat-number" id="stat-pending">0</p>
+                    </div>
+                    <div class="stat-icon bg-orange">⏱️</div>
+                </div>
+            </section>
+
+            <section class="task-section">
+                <div class="add-task-container">
+                    <input type="text" id="task-input" placeholder="What needs to be done today?" autocomplete="off">
+                    <button id="add-task-btn">Add Task</button>
+                </div>
+
+                <div class="task-list-container">
+                    <ul id="task-list" class="task-list">
+                        <!-- Tasks will be dynamically added here -->
+                    </ul>
+                </div>
+            </section>
         </main>
     </div>
     <script src="script.js"></script>
